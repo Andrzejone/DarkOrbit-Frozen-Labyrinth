@@ -166,7 +166,7 @@ const translations = {
     pl: {
         title: "Nawigator Labiryntu",
         currentLocation: "Gdzie jesteś teraz?",
-        positionMap: "Strefy mapy: 1 = Lewa Góra, 2 = Prawa Góra, 3 = Lewy Dół, 4 = Prawy Dół",
+        positionMap: "Strefy mapy: 0 = Lewa Góra, 1 = Prawa Góra, 2 = Lewy Dół, 3 = Prawy Dół",
         destination: "Cel podróży:",
         findPath: "Wyznacz trasę",
         alreadyThere: "Jesteś już u celu!",
@@ -178,16 +178,16 @@ const translations = {
         willTakeYouTo: "Przeniesie Cię do:",
         arrived: "Jesteś u celu! 🏁",
         positions: {
-            "LG": "Lewy Górny portal",
-            "PG": "Prawy Górny portal",
-            "LD": "Lewy Dolny portal",
-            "PD": "Prawy Dolny portal"
+            "TL": "Lewy Górny portal",
+            "TR": "Prawy Górny portal",
+            "BL": "Lewy Dolny portal",
+            "BR": "Prawy Dolny portal"
         }
     },
     en: {
         title: "Maze Navigator",
         currentLocation: "Where are you now?",
-        positionMap: "Map zone: 1 = Top Left, 2 = Top Right, 3 = Bottom Left, 4 = Bottom Right",
+        positionMap: "Map zone: 0 = Top Left, 1 = Top Right, 2 = Bottom Left, 3 = Bottom Right",
         destination: "Destination:",
         findPath: "Find Path",
         alreadyThere: "You are already at the destination!",
@@ -199,95 +199,96 @@ const translations = {
         willTakeYouTo: "Will take you to:",
         arrived: "You've arrived! 🏁",
         positions: {
-            "LG": "Top Left portal",
-            "PG": "Top Right portal",
-            "LD": "Bottom Left portal",
-            "PD": "Bottom Right portal"
+            "TL": "Top Left portal",
+            "TR": "Top Right portal",
+            "BL": "Bottom Left portal",
+            "BR": "Bottom Right portal"
         }
     }
 };
 
 // Struktura grafu pozostaje bez zmian
 const graph = {
-    "Atlas A 1": { LG: "Atlas C 2", PG: "Orion 2", LD: "Eridani 4", PD: "Cygni 2" },
-    "Atlas A 2": { LG: "Persei 3", PG: "Bootes 1", LD: "Cygni 4", PD: "Sirius 4" },
-    "Atlas A 3": { LG: "Orion 3", PG: "Volantis 2", LD: "Maia 1", PD: "Alcyone 3" },
-    "Atlas A 4": { LG: "Sirius 3", PG: "Volantis 2", LD: "Maia 3", PD: "Maia 3" },
-    
-    "Atlas B 1": { LG: "Maia 2", PG: "Volantis 2", LD: "Atlas C 3", PD: "Helvetios 4" },
-    "Atlas B 2": { LG: "Cygni 3", PG: "Helvetios 2", LD: "Aquila 2", PD: "Eridani 2" },
-    "Atlas B 3": { LG: "Sirius 2", PG: "Sirius 1", LD: "Sirius 1", PD: "Auriga 1" },
-    "Atlas B 4": { LG: "Persei 1", PG: "Alcyone 1", LD: "Orion 2", PD: "Cygni 1" },
+"Atlas A 0": { TL: "Persei 3", TR: "Eridani 2", BL: "Bootes 1", BR: "Cygni 2" },
+    "Atlas A 1": { TL: "Volantis 1", TR: "Helvetios 3", BL: "Maia 0", BR: "Persei 3" },
+    "Atlas A 2": { TL: "Cygni 0", TR: "Persei 0", BL: "Bootes 0", BR: "Aquila 1" },
+    "Atlas A 3": { TL: "Bootes 3", TR: "Eridani 3", BL: "Sadatoni 2", BR: "Alcyone 2" },
 
-    "Atlas C 1": { LG: "Atlas C 4", PG: "Auriga 1", LD: "Cygni 3", PD: "Helvetios 4" },
-    "Atlas C 2": { LG: "Sadatoni 2", PG: "Atlas A 1", LD: "Persei 4", PD: "Orion 2" },
-    "Atlas C 3": { LG: "Orion 3", PG: "Atlas B 1", LD: "Helvetios 1", PD: "Aquila 3" },
-    "Atlas C 4": { LG: "Alcyone 3", PG: "Volantis 1", LD: "Atlas C 1", PD: "Alcyone 4" },
+    "Eridani 0": { TL: "Atlas B 1", TR: "Helvetios 2", BL: "Bootes 2", BR: "Orion 1" },
+    "Eridani 1": { TL: "Aquila 2", TR: "Volantis 3", BL: "Atlas B 0", BR: "Cygni 2" },
+    "Eridani 2": { TL: "Atlas C 2", TR: "Atlas C 3", BL: "Sadatoni 0", BR: "Atlas A 0" },
+    "Eridani 3": { TL: "Atlas A 3", TR: "Volantis 0", BL: "Helvetios 0", BR: "Volantis 3" },
 
-    "Cygni 1": { LG: "Atlas B 4", PG: "Eridani 3", LD: "Aquila 3", PD: "Helvetios 4" },
-    "Cygni 2": { LG: "Helvetios 2", PG: "Atlas A 1", LD: "Eridani 3", PD: "Volantis 2" },
-    "Cygni 3": { LG: "Atlas B 2", PG: "Auriga 2", LD: "Atlas C 1", PD: "Aquila 4" },
-    "Cygni 4": { LG: "Orion 2", PG: "Sadatoni 1", LD: "Bootes 2", PD: "Atlas A 2" },
+    "Atlas B 0": { TL: "Cygni 3", TR: "Alcyone 2", BL: "Eridani 1", BR: "Atlas C 3" },
+    "Atlas B 1": { TL: "Maia 1", TR: "Auriga 0", BL: "Eridani 0", BR: "Sirius 1" },
+    "Atlas B 2": { TL: "Atlas C 0", TR: "Alcyone 2", BL: "Persei 2", BR: "Volantis 3" },
+    "Atlas B 3": { TL: "Alcyone 0", TR: "Orion 2", BL: "Sirius 0", BR: "Auriga 3" },
 
-    "Helvetios 1": { LG: "Atlas C 3", PG: "Sirius 3", LD: "Auriga 1", PD: "Orion 4" },
-    "Helvetios 2": { LG: "Cygni 2", PG: "Sirius 4", LD: "Atlas B 2", PD: "Helvetios 4" },
-    "Helvetios 3": { LG: "Orion 4", PG: "Eridani 3", LD: "Alcyone 3", PD: "Auriga 3" },
-    "Helvetios 4": { LG: "Atlas C 1", PG: "Atlas B 1", LD: "Helvetios 2", PD: "Cygni 1" },
+    "Helvetios 0": { TL: "Helvetios 2", TR: "Eridani 3", BL: "Aquila 0", BR: "Persei 1" },
+    "Helvetios 1": { TL: "Orion 1", TR: "Atlas C 0", BL: "Persei 2", BR: "Maia 2" },
+    "Helvetios 2": { TL: "Bootes 2", TR: "Eridani 0", BL: "Cygni 2", BR: "Helvetios 0" },
+    "Helvetios 3": { TL: "Alcyone 3", TR: "Atlas A 1", BL: "Auriga 3", BR: "Bootes 2" },
 
-    "Eridani 1": { LG: "Persei 2", PG: "Auriga 4", LD: "Bootes 4", PD: "Maia 1" },
-    "Eridani 2": { LG: "Maia 3", PG: "Orion 1", LD: "Persei 1", PD: "Atlas B 2" },
-    "Eridani 3": { LG: "Helvetios 3", PG: "Cygni 1", LD: "Cygni 2", PD: "Volantis 3" },
-    "Eridani 4": { LG: "Atlas A 1", PG: "Auriga 2", LD: "Auriga 4", PD: "Aquila 1" },
+    "Atlas C 0": { TL: "Sirius 3", TR: "Helvetios 1", BL: "Alcyone 1", BR: "Atlas B 2" },
+    "Atlas C 1": { TL: "Aquila 3", TR: "Auriga 2", BL: "Persei 1", BR: "Persei 0" },
+    "Atlas C 2": { TL: "Cygni 1", TR: "Sadatoni 1", BL: "Eridani 2", BR: "Atlas C 3" },
+    "Atlas C 3": { TL: "Atlas B 0", TR: "Auriga 1", BL: "Atlas C 2", BR: "Eridani 2" },
 
-    "Sirius 1": { LG: "Bootes 3", PG: "Atlas B 3", LD: "Atlas B 3", PD: "Aquila 1" },
-    "Sirius 2": { LG: "Atlas B 3", PG: "Bootes 3", LD: "Volantis 1", PD: "Persei 2" },
-    "Sirius 3": { LG: "Helvetios 1", PG: "Atlas A 4", LD: "Bootes 1", PD: "Bootes 4" },
-    "Sirius 4": { LG: "Helvetios 2", PG: "Atlas A 2", LD: "Alcyone 1", PD: "Sadatoni 3" },
+    "Maia 0": { TL: "Aquila 2", TR: "Atlas A 1", BL: "Cygni 0", BR: "Volantis 2" },
+    "Maia 1": { TL: "Sirius 2", TR: "Aquila 0", BL: "Alcyone 0", BR: "Atlas B 1" },
+    "Maia 2": { TL: "Orion 2", TR: "Helvetios 1", BL: "Auriga 2", BR: "Orion 3" },
+    "Maia 3": { TL: "Sirius 3", TR: "Alcyone 1", BL: "Volantis 0", BR: "Auriga 2" },
 
-    "Sadatoni 1": { LG: "Volantis 3", PG: "Aquila 2", LD: "Alcyone 2", PD: "Cygni 4" },
-    "Sadatoni 2": { LG: "Maia 3", PG: "Atlas C 2", LD: "Persei 3", PD: "Bootes 3" },
-    "Sadatoni 3": { LG: "Bootes 4", PG: "Alcyone 2", LD: "Orion 2", PD: "Sirius 4" },
-    "Sadatoni 4": { LG: "Volantis 4", PG: "Persei 4", LD: "Alcyone 1", PD: "Volantis 4" },
+    "Alcyone 0": { TL: "Bootes 3", TR: "Persei 3", BL: "Atlas B 3", BR: "Maia 1" },
+    "Alcyone 1": { TL: "Atlas C 0", TR: "Maia 3", BL: "Sirius 1", BR: "Persei 0" },
+    "Alcyone 2": { TL: "Atlas B 2", TR: "Atlas B 0", BL: "Sadatoni 3", BR: "Atlas A 3" },
+    "Alcyone 3": { TL: "Sirius 2", TR: "Volantis 1", BL: "Helvetios 3", BR: "Volantis 2" },
 
-    "Persei 1": { LG: "Atlas B 4", PG: "Eridani 2", LD: "Aquila 2", PD: "Persei 2" },
-    "Persei 2": { LG: "Sirius 2", PG: "Persei 1", LD: "Eridani 1", PD: "Bootes 2" },
-    "Persei 3": { LG: "Aquila 4", PG: "Sadatoni 2", LD: "Atlas A 2", PD: "Maia 4" },
-    "Persei 4": { LG: "Alcyone 4", PG: "Sadatoni 4", LD: "Aquila 3", PD: "Atlas C 2" },
+    "Orion 0": { TL: "Sirius 0", TR: "Orion 3", BL: "Persei 3", BR: "Auriga 2" },
+    "Orion 1": { TL: "Aquila 1", TR: "Sadatoni 3", BL: "Eridani 0", BR: "Helvetios 1" },
+    "Orion 2": { TL: "Maia 2", TR: "Cygni 1", BL: "Aquila 1", BR: "Atlas B 3" },
+    "Orion 3": { TL: "Cygni 0", TR: "Maia 2", BL: "Persei 2", BR: "Orion 0" },
 
-    "Volantis 1": { LG: "Sirius 2", PG: "Bootes 1", LD: "Atlas C 4", PD: "Alcyone 4" },
-    "Volantis 2": { LG: "Atlas B 1", PG: "Atlas A 4", LD: "Atlas A 3", PD: "Cygni 2" },
-    "Volantis 3": { LG: "Bootes 2", PG: "Sadatoni 1", LD: "Eridani 3", PD: "Bootes 3" },
-    "Volantis 4": { LG: "Sadatoni 4", PG: "Bootes 1", LD: "Alcyone 2", PD: "Sadatoni 4" },
+    "Aquila 0": { TL: "Maia 1", TR: "Sadatoni 0", BL: "Helvetios 0", BR: "Cygni 3" },
+    "Aquila 1": { TL: "Orion 2", TR: "Auriga 0", BL: "Atlas A 2", BR: "Orion 1" },
+    "Aquila 2": { TL: "Eridani 1", TR: "Auriga 1", BL: "Volantis 0", BR: "Maia 0" },
+    "Aquila 3": { TL: "Bootes 0", TR: "Bootes 2", BL: "Cygni 3", BR: "Atlas C 1" },
 
-    "Alcyone 1": { LG: "Alcyone 4", PG: "Sadatoni 4", LD: "Sirius 4", PD: "Atlas B 4" },
-    "Alcyone 2": { LG: "Aquila 4", PG: "Sadatoni 1", LD: "Volantis 4", PD: "Sadatoni 3" },
-    "Alcyone 3": { LG: "Atlas C 4", PG: "Atlas A 1", LD: "Helvetios 3", PD: "Bootes 2" },
-    "Alcyone 4": { LG: "Volantis 1", PG: "Alcyone 1", LD: "Atlas C 4", PD: "Persei 4" },
+    "Persei 0": { TL: "Volantis 1", TR: "Atlas C 1", BL: "Atlas A 2", BR: "Alcyone 1" },
+    "Persei 1": { TL: "Cygni 1", TR: "Atlas C 1", BL: "Helvetios 0", BR: "Volantis 0" },
+    "Persei 2": { TL: "Sirius 3", TR: "Helvetios 1", BL: "Atlas B 2", BR: "Orion 3" },
+    "Persei 3": { TL: "Orion 0", TR: "Atlas A 1", BL: "Alcyone 0", BR: "Atlas A 0" },
 
-    "Auriga 1": { LG: "Atlas B 3", PG: "Helvetios 1", LD: "Atlas C 1", PD: "Maia 4" },
-    "Auriga 2": { LG: "Auriga 4", PG: "Eridani 4", LD: "Maia 4", PD: "Cygni 3" },
-    "Auriga 3": { LG: "Helvetios 3", PG: "Aquila 1", LD: "Aquila 3", PD: "Orion 3" },
-    "Auriga 4": { LG: "Eridani 1", PG: "Maia 1", LD: "Auriga 2", PD: "Eridani 4" },
+    "Auriga 0": { TL: "Sadatoni 0", TR: "Sadatoni 1", BL: "Aquila 1", BR: "Atlas B 1" },
+    "Auriga 1": { TL: "Atlas C 3", TR: "Volantis 1", BL: "Cygni 2", BR: "Aquila 2" },
+    "Auriga 2": { TL: "Maia 2", TR: "Maia 3", BL: "Atlas C 1", BR: "Orion 0" },
+    "Auriga 3": { TL: "Atlas B 3", TR: "Sadatoni 3", BL: "Bootes 3", BR: "Helvetios 3" },
 
-    "Bootes 1": { LG: "Volantis 4", PG: "Atlas A 2", LD: "Volantis 1", PD: "Sirius 3" },
-    "Bootes 2": { LG: "Cygni 4", PG: "Alcyone 3", LD: "Persei 2", PD: "Volantis 3" },
-    "Bootes 3": { LG: "Sirius 2", PG: "Sirius 1", LD: "Sadatoni 2", PD: "Volantis 3" },
-    "Bootes 4": { LG: "Sadatoni 3", PG: "Sirius 3", LD: "Eridani 1", PD: "Maia 1" },
+    "Sadatoni 0": { TL: "Auriga 0", TR: "Volantis 2", BL: "Eridani 2", BR: "Aquila 0" },
+    "Sadatoni 1": { TL: "Auriga 0", TR: "Atlas C 2", BL: "Bootes 1", BR: "Sadatoni 2" },
+    "Sadatoni 2": { TL: "Sirius 1", TR: "Atlas A 3", BL: "Sadatoni 1", BR: "Bootes 0" },
+    "Sadatoni 3": { TL: "Alcyone 2", TR: "Auriga 3", BL: "Cygni 3", BR: "Orion 1" },
 
-    "Aquila 1": { LG: "Orion 4", PG: "Auriga 3", LD: "Eridani 4", PD: "Sirius 1" },
-    "Aquila 2": { LG: "Maia 2", PG: "Sadatoni 1", LD: "Atlas B 2", PD: "Persei 1" },
-    "Aquila 3": { LG: "Auriga 3", PG: "Atlas C 3", LD: "Persei 4", PD: "Cygni 1" },
-    "Aquila 4": { LG: "Cygni 3", PG: "Orion 1", LD: "Alcyone 2", PD: "Persei 3" },
+    "Bootes 0": { TL: "Atlas A 2", TR: "Sirius 1", BL: "Aquila 3", BR: "Sadatoni 2" },
+    "Bootes 1": { TL: "Sirius 2", TR: "Sadatoni 1", BL: "Cygni 0", BR: "Atlas A 0" },
+    "Bootes 2": { TL: "Helvetios 2", TR: "Aquila 3", BL: "Eridani 0", BR: "Helvetios 3" },
+    "Bootes 3": { TL: "Atlas A 3", TR: "Sirius 2", BL: "Auriga 3", BR: "Alcyone 0" },
 
-    "Orion 1": { LG: "Orion 4", PG: "Aquila 4", LD: "Maia 2", PD: "Eridani 2" },
-    "Orion 2": { LG: "Atlas C 2", PG: "Sadatoni 3", LD: "Atlas A 1", PD: "Atlas B 4" },
-    "Orion 3": { LG: "Auriga 3", PG: "Atlas C 3", LD: "Atlas A 3", PD: "Cygni 4" },
-    "Orion 4": { LG: "Aquila 1", PG: "Helvetios 1", LD: "Helvetios 3", PD: "Orion 1" },
+    "Sirius 0": { TL: "Volantis 3", TR: "Atlas B 3", BL: "Orion 0", BR: "Cygni 1" },
+    "Sirius 1": { TL: "Sadatoni 2", TR: "Atlas B 1", BL: "Alcyone 1", BR: "Bootes 0" },
+    "Sirius 2": { TL: "Bootes 3", TR: "Bootes 1", BL: "Alcyone 3", BR: "Maia 1" },
+    "Sirius 3": { TL: "Volantis 2", TR: "Persei 2", BL: "Atlas C 0", BR: "Maia 3" },
 
-    "Maia 1": { LG: "Eridani 1", PG: "Atlas A 3", LD: "Bootes 4", PD: "Auriga 4" },
-    "Maia 2": { LG: "Orion 1", PG: "Aquila 2", LD: "Atlas B 1", PD: "Maia 4" },
-    "Maia 3": { LG: "Atlas A 4", PG: "Sadatoni 2", LD: "Atlas A 4", PD: "Eridani 2" },
-    "Maia 4": { LG: "Auriga 1", PG: "Maia 2", LD: "Persei 3", PD: "Auriga 2" }
+    "Cygni 0": { TL: "Orion 3", TR: "Bootes 1", BL: "Atlas A 2", BR: "Maia 0" },
+    "Cygni 1": { TL: "Atlas C 2", TR: "Persei 1", BL: "Sirius 0", BR: "Orion 2" },
+    "Cygni 2": { TL: "Eridani 1", TR: "Auriga 1", BL: "Atlas A 0", BR: "Helvetios 2" },
+    "Cygni 3": { TL: "Aquila 0", TR: "Aquila 3", BL: "Sadatoni 3", BR: "Atlas B 0" },
+
+    "Volantis 0": { TL: "Aquila 2", TR: "Maia 3", BL: "Eridani 3", BR: "Persei 1" },
+    "Volantis 1": { TL: "Alcyone 3", TR: "Auriga 1", BL: "Atlas A 1", BR: "Persei 0" },
+    "Volantis 2": { TL: "Sadatoni 0", TR: "Alcyone 3", BL: "Sirius 3", BR: "Maia 0" },
+    "Volantis 3": { TL: "Eridani 1", TR: "Eridani 3", BL: "Sirius 0", BR: "Atlas B 2" }
+
 };
 
 // ==================== STAN APLIKACJI ====================
