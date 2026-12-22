@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nawigator Labiryntu 2026</title>
+    <title>Nawigator Labiryntu 2026</title> <!-- Best Browser Game in existence mate, ngl -->
     <style>
         body { 
             font-family: 'Segoe UI', 'Arial', sans-serif; 
@@ -12,15 +12,69 @@
             color: #e0e0e0; 
             padding: 20px; 
             margin: 0;
+            min-height: 100vh;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+        .layout-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 20px;
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            flex: 1;
+        }
+        .stats-panel {
+            width: 220px;
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            flex-shrink: 0;
+        }
+        .stats-panel h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #4caf50;
+            font-size: 1.05em;
+            border-bottom: 1px solid #333;
+            padding-bottom: 8px;
+        }
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.92em;
+        }
+        .stat-label {
+            color: #aaa;
+        }
+        .stat-value {
+            color: #fff;
+            font-weight: bold;
+            font-size: 1.05em;
+        }
+        .stat-note {
+            font-size: 0.78em;
+            color: #777;
+            margin-top: -6px;
+            margin-bottom: 10px;
+            text-align: right;
         }
         .container { 
+            flex: 1;
             max-width: 600px; 
-            margin: auto; 
+            width: 100%;
             background: #1e1e1e; 
             padding: 25px; 
             border-radius: 12px; 
             box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
             position: relative;
+            box-sizing: border-box;
         }
         .language-selector {
             position: absolute;
@@ -43,6 +97,8 @@
             font-size: 14px;
             cursor: pointer;
             min-width: 120px;
+            width: auto;
+            margin: 0;
             appearance: none;
             -webkit-appearance: none;
             -moz-appearance: none;
@@ -67,8 +123,6 @@
             color: #4caf50; 
             margin-top: 0;
             margin-bottom: 20px;
-            /* Usunięto padding-right: 140px; */
-            /* Zamiast tego dodajemy padding po prawej tylko jeśli potrzebny */
             padding-right: 0;
         }
         label { 
@@ -82,7 +136,7 @@
             color: #aaa;
             margin-bottom: 10px;
         }
-        select, button { 
+        select, button.primary-btn { 
             width: 100%; 
             padding: 12px; 
             margin: 10px 0; 
@@ -94,7 +148,7 @@
             box-sizing: border-box;
             font-family: 'Segoe UI', 'Arial', sans-serif;
         }
-        button { 
+        button.primary-btn { 
             background: #4caf50; 
             border: none; 
             font-weight: bold; 
@@ -102,8 +156,43 @@
             transition: 0.3s; 
             margin-top: 20px;
         }
-        button:hover { 
+        button.primary-btn:hover { 
             background: #45a049; 
+        }
+        .zone-quick-select {
+            margin-top: 8px;
+        }
+        .zone-quick-label {
+            font-size: 0.85em;
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+        .zone-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        .zone-btn {
+            flex: 1;
+            padding: 8px 6px;
+            margin: 0;
+            border-radius: 6px;
+            border: 1px solid #444;
+            background: #252525;
+            color: #ccc;
+            font-size: 0.9em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+        .zone-btn:hover {
+            border-color: #4caf50;
+            color: #fff;
+        }
+        .zone-btn.active {
+            background: #4caf50;
+            border-color: #4caf50;
+            color: #fff;
         }
         #result { 
             margin-top: 20px; 
@@ -123,55 +212,124 @@
         .target-name { 
             color: #81c784; 
         }
-        
-        /* Dodajemy kontener dla tytułu z marginesem po prawej */
         .title-container {
             position: relative;
-            margin-right: 140px; /* Miejsce dla selektora języków */
+            margin-right: 140px;
             text-align: center;
+        }
+        footer {
+            text-align: center;
+            color: #888;
+            font-size: 0.85em;
+            margin-top: 30px;
+            padding: 15px 10px 5px;
+        }
+        footer a {
+            color: #4caf50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 780px) {
+            .layout-wrapper {
+                flex-direction: column;
+                align-items: center;
+            }
+            .stats-panel {
+                width: 100%;
+                max-width: 600px;
+                box-sizing: border-box;
+            }
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <div class="language-selector">
-        <span>🌐</span>
-        <select id="languageSelect" onchange="changeLanguage(this.value)">
-            <option value="pl">🇵🇱 Polski</option>
-            <option value="en">🇬🇧 English</option>
-        </select>
+<div class="layout-wrapper">
+    <!-- Panel statystyk po lewej / Statistic panel on left-->
+    <aside class="stats-panel">
+        <h3 id="statsTitle">Statystyki Labiryntu</h3>
+        <div class="stat-item">
+            <span class="stat-label" id="statMapsLabel">Liczba map:</span>
+            <span class="stat-value" id="statMapsValue">0</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-label" id="statPortalsLabel">Liczba portali:</span>
+            <span class="stat-value" id="statPortalsValue">0</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-label" id="statJumpsLabel">Skoki do zmapowania:</span>
+            <span class="stat-value" id="statJumpsValue">0</span>
+        </div>
+        <div class="stat-note" id="statJumpsNote"></div>
+    </aside>
+
+    <!-- Główny kontener / Main contener -->
+    <div class="container">
+        <div class="language-selector">
+            <span>🌐</span>
+            <select id="languageSelect" onchange="changeLanguage(this.value)">
+                <option value="pl">🇵🇱 Polski</option>
+                <option value="en">🇬🇧 English</option>
+            </select>
+        </div>
+        
+        <div class="title-container">
+            <h2 id="title">Nawigator Labiryntu 2026</h2>
+        </div>
+        
+        <label id="currentLocationLabel">Gdzie jesteś teraz?</label>
+        <div class="sub-label" id="positionMapLabel">Strefy mapy: 0 = Lewa Góra, 1 = Prawa Góra, 2 = Lewy Dół, 3 = Prawy Dół</div>
+        <select id="startNode"></select>
+
+        <label id="destinationLabel">Cel podróży:</label>
+        <select id="endNode" onchange="clearZoneSelection()"></select>
+
+        <!-- Przyciski szybkiego wyboru najbliższej strefy / Fast search nearest zone buttons -->
+        <div class="zone-quick-select">
+            <div class="zone-quick-label" id="quickZoneLabel">Lub znajdź najbliższą strefę (bez map Atlas):</div>
+            <div class="zone-buttons">
+                <button type="button" class="zone-btn" data-zone="0" onclick="selectZone(0)">Strefa 0</button>
+                <button type="button" class="zone-btn" data-zone="1" onclick="selectZone(1)">Strefa 1</button>
+                <button type="button" class="zone-btn" data-zone="2" onclick="selectZone(2)">Strefa 2</button>
+                <button type="button" class="zone-btn" data-zone="3" onclick="selectZone(3)">Strefa 3</button>
+            </div>
+        </div>
+
+        <button type="button" class="primary-btn" onclick="findPath()" id="findPathBtn">Wyznacz trasę</button>
+
+        <div id="result"></div>
     </div>
-    
-    <!-- Dodajemy div kontener wokół tytułu -->
-    <div class="title-container">
-        <h2 id="title">Nawigator Labiryntu 2026</h2>
-    </div>
-    
-    <label id="currentLocationLabel">Gdzie jesteś teraz?</label>
-    <div class="sub-label" id="positionMapLabel">Mapa pozycji: 1 = Lewa Góra, 2 = Prawa Góra, 3 = Lewy Dół, 4 = Prawy Dół</div>
-    <select id="startNode"></select>
-
-    <label id="destinationLabel">Cel podróży:</label>
-    <select id="endNode"></select>
-
-    <button onclick="findPath()" id="findPathBtn">Wyznacz trasę</button>
-
-    <div id="result"></div>
 </div>
 
+<footer>
+    From community for community. Mapping by Banepa, site by youknowwho5111. Join <a href="https://discord.gg/bEFgxCy" target="_blank" rel="noopener noreferrer">DarkBot</a>
+</footer>
+
 <script>
-// ==================== KONFIGURACJA TŁUMACZEŃ ====================
+// ==================== KONFIGURACJA TŁUMACZEŃ / TRANSLATE CONFIGRATION ====================
 const translations = {
     pl: {
         title: "Nawigator Labiryntu 2026",
+        statsTitle: "Statystyki Labiryntu",
+        statMaps: "Liczba map:",
+        statPortals: "Liczba portali:",
+        statJumps: "Skoki do zmapowania:",
+        statJumpsNote: "(128 par dwukierunkowych)",
         currentLocation: "Gdzie jesteś teraz?",
         positionMap: "Strefy mapy: 0 = Lewa Góra, 1 = Prawa Góra, 2 = Lewy Dół, 3 = Prawy Dół",
         destination: "Cel podróży:",
+        quickZoneLabel: "Lub znajdź najbliższą strefę (bez map Atlas):",
+        zoneBtnPrefix: "Strefa",
         findPath: "Wyznacz trasę",
         alreadyThere: "Jesteś już u celu!",
+        alreadyInZone: "Jesteś już w tej strefie (nie-Atlas)!",
         noPath: "Brak dostępnej drogi.",
         yourRoute: "Twoja trasa:",
+        nearestTarget: "Najbliższy cel:",
         step: "KROK",
         youAreAt: "Jesteś w",
         choose: "Wybierz:",
@@ -186,13 +344,22 @@ const translations = {
     },
     en: {
         title: "Maze Navigator 2026",
+        statsTitle: "Maze Statistics",
+        statMaps: "Total maps:",
+        statPortals: "Total portals:",
+        statJumps: "Jumps to map all:",
+        statJumpsNote: "(128 two-way pairs)",
         currentLocation: "Where are you now?",
         positionMap: "Map zone: 0 = Top Left, 1 = Top Right, 2 = Bottom Left, 3 = Bottom Right",
         destination: "Destination:",
+        quickZoneLabel: "Or find the nearest zone (excluding Atlas):",
+        zoneBtnPrefix: "Zone",
         findPath: "Find Path",
         alreadyThere: "You are already at the destination!",
+        alreadyInZone: "You are already in this zone (non-Atlas)!",
         noPath: "No available path found.",
         yourRoute: "Your Route:",
+        nearestTarget: "Nearest target:",
         step: "STEP",
         youAreAt: "You are at",
         choose: "Choose:",
@@ -207,9 +374,9 @@ const translations = {
     }
 };
 
-// Struktura grafu pozostaje bez zmian
+// Struktura grafu
 const graph = {
-"Atlas A 0": { TL: "Persei 3", TR: "Eridani 2", BL: "Bootes 1", BR: "Cygni 2" },
+    "Atlas A 0": { TL: "Persei 3", TR: "Eridani 2", BL: "Bootes 1", BR: "Cygni 2" },
     "Atlas A 1": { TL: "Volantis 1", TR: "Helvetios 3", BL: "Maia 0", BR: "Persei 3" },
     "Atlas A 2": { TL: "Cygni 0", TR: "Persei 0", BL: "Bootes 0", BR: "Aquila 1" },
     "Atlas A 3": { TL: "Bootes 3", TR: "Eridani 3", BL: "Sadatoni 2", BR: "Alcyone 2" },
@@ -288,13 +455,25 @@ const graph = {
     "Volantis 1": { TL: "Alcyone 3", TR: "Auriga 1", BL: "Atlas A 1", BR: "Persei 0" },
     "Volantis 2": { TL: "Sadatoni 0", TR: "Alcyone 3", BL: "Sirius 3", BR: "Maia 0" },
     "Volantis 3": { TL: "Eridani 1", TR: "Eridani 3", BL: "Sirius 0", BR: "Atlas B 2" }
-
 };
 
 // ==================== STAN APLIKACJI ====================
-let currentLanguage = 'pl';
+let currentLanguage = 'en';
+let selectedZone = null; // 0, 1, 2, 3 lub null
 
-// ==================== FUNKCJE JĘZYKOWE ====================
+// ==================== STATYSTYKI / Statistics  ====================
+function updateStats() {
+    const allNodes = Object.keys(graph);
+    const uniqueMaps = new Set(allNodes.map(n => n.replace(/\s+\d+$/, '')));
+    const totalPortals = allNodes.reduce((sum, node) => sum + Object.keys(graph[node]).length, 0);
+    const totalJumps = totalPortals / 2;
+
+    document.getElementById('statMapsValue').textContent = uniqueMaps.size;
+    document.getElementById('statPortalsValue').textContent = totalPortals;
+    document.getElementById('statJumpsValue').textContent = totalJumps;
+}
+
+// ==================== FUNKCJE JĘZYKOWE / LANGUAGE OPTIONS ====================
 function changeLanguage(lang) {
     currentLanguage = lang;
     updateLanguageSelect();
@@ -309,30 +488,57 @@ function updateLanguageSelect() {
 function translatePage() {
     const t = translations[currentLanguage];
     
-    // Aktualizacja elementów tekstowych
     document.getElementById('title').textContent = t.title;
+    document.getElementById('statsTitle').textContent = t.statsTitle;
+    document.getElementById('statMapsLabel').textContent = t.statMaps;
+    document.getElementById('statPortalsLabel').textContent = t.statPortals;
+    document.getElementById('statJumpsLabel').textContent = t.statJumps;
+    document.getElementById('statJumpsNote').textContent = t.statJumpsNote;
     document.getElementById('currentLocationLabel').textContent = t.currentLocation;
     document.getElementById('positionMapLabel').textContent = t.positionMap;
     document.getElementById('destinationLabel').textContent = t.destination;
+    document.getElementById('quickZoneLabel').textContent = t.quickZoneLabel;
     document.getElementById('findPathBtn').textContent = t.findPath;
+
+    document.querySelectorAll('.zone-btn').forEach(btn => {
+        const z = btn.getAttribute('data-zone');
+        btn.textContent = `${t.zoneBtnPrefix} ${z}`;
+    });
     
-    // Aktualizacja atrybutu lang
     document.documentElement.lang = currentLanguage;
     
-    // Jeśli wyświetlany jest wynik, zaktualizuj go też
     const resultDiv = document.getElementById('result');
     if (resultDiv.innerHTML.includes("KROK") || resultDiv.innerHTML.includes("STEP")) {
-        findPath(); // Przelicz aby zaktualizować tłumaczenia
+        findPath();
     }
 }
 
-// ==================== FUNKCJE WYSZUKIWANIA ŚCIEŻKI ====================
+// ==================== SZYBKI WYBÓR STREFY / FAST ZONE CHOOSE ====================
+function selectZone(zone) {
+    if (selectedZone === zone) {
+        clearZoneSelection();
+        return;
+    }
+    selectedZone = zone;
+    document.querySelectorAll('.zone-btn').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.getAttribute('data-zone')) === zone);
+    });
+    findPath();
+}
+
+function clearZoneSelection() {
+    selectedZone = null;
+    document.querySelectorAll('.zone-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+}
+
+// ==================== FUNKCJE WYSZUKIWANIA ŚCIEŻKI / PATH FINDING FUNCTION ====================
 function setup() {
     const startSelect = document.getElementById('startNode');
     const endSelect = document.getElementById('endNode');
     const nodes = Object.keys(graph).sort();
     
-    // Wyczyść istniejące opcje
     startSelect.innerHTML = '';
     endSelect.innerHTML = '';
     
@@ -342,7 +548,7 @@ function setup() {
         endSelect.add(new Option(label, node));
     });
 }
-
+// === Saimon our Lord, Savior and Love ===
 function findPath() {
     const start = document.getElementById('startNode').value;
     const end = document.getElementById('endNode').value;
@@ -351,8 +557,15 @@ function findPath() {
     
     resultDiv.innerHTML = "";
 
-    if (start === end) {
+    const isZoneMode = selectedZone !== null;
+
+    if (!isZoneMode && start === end) {
         resultDiv.innerHTML = `<div style="text-align:center; padding:20px; color:#4caf50;">${t.alreadyThere}</div>`;
+        return;
+    }
+
+    if (isZoneMode && start.endsWith(` ${selectedZone}`) && !start.startsWith('Atlas')) {
+        resultDiv.innerHTML = `<div style="text-align:center; padding:20px; color:#4caf50;">${t.alreadyInZone}</div>`;
         return;
     }
 
@@ -363,8 +576,12 @@ function findPath() {
         let path = queue.shift();
         let currentNode = path[path.length - 1];
 
-        if (currentNode === end) {
-            displayPath(path);
+        const reachedGoal = isZoneMode
+            ? (currentNode.endsWith(` ${selectedZone}`) && !currentNode.startsWith('Atlas'))
+            : (currentNode === end);
+
+        if (reachedGoal) {
+            displayPath(path, isZoneMode);
             return;
         }
 
@@ -380,29 +597,32 @@ function findPath() {
     resultDiv.innerHTML = `<div style="text-align:center; padding:20px; color:#ff6b6b;">${t.noPath}</div>`;
 }
 
-function displayPath(path) {
+function displayPath(path, isZoneMode = false) {
     const resultDiv = document.getElementById('result');
     const t = translations[currentLanguage];
+
+    const formatNodeName = (node) => {
+        if (currentLanguage === 'pl') {
+            return node.replace(/(\d+)$/, ' Strefa $1');
+        } else {
+            return node.replace(/(\d+)$/, ' Zone $1');
+        }
+    };
     
     let html = `<h3>${t.yourRoute}</h3>`;
+
+    if (isZoneMode) {
+        const targetNode = path[path.length - 1];
+        html += `<div style="margin-bottom: 12px; color: #aaa; font-size: 0.95em;">${t.nearestTarget} <b style="color:#81c784;">${formatNodeName(targetNode)}</b></div>`;
+    }
 
     for (let i = 0; i < path.length - 1; i++) {
         let current = path[i];
         let next = path[i+1];
         
-        // Znajdź pozycję portalu prowadzącego do 'next'
         let portals = graph[current];
         let positionKey = Object.keys(portals).find(key => portals[key] === next);
         let direction = t.positions[positionKey];
-
-        // Formatuj nazwy lokacji (przywracamy polskie "Strefa")
-        const formatNodeName = (node) => {
-            if (currentLanguage === 'pl') {
-                return node.replace(/(\d+)$/, ' Strefa $1');
-            } else {
-                return node.replace(/(\d+)$/, ' Zone $1');
-            }
-        };
 
         html += `
             <div class="step-card">
@@ -417,18 +637,16 @@ function displayPath(path) {
     resultDiv.innerHTML = html;
 }
 
-// ==================== INICJALIZACJA ====================
+// ==================== INICJALIZACJA / INITIALIZATION ====================
 function init() {
-    // Ustaw język na podstawie preferencji przeglądarki
     const browserLang = navigator.language.toLowerCase();
-    currentLanguage = (browserLang.startsWith('pl')) ? 'pl' : 'en';
+    currentLanguage = (browserLang.startsWith('en')) ? 'pl' : 'en';
     
-    // Inicjalizacja
     setup();
+    updateStats();
     updateLanguageSelect();
     translatePage();
     
-    // Ustaw początkowe wartości dropdown
     const nodes = Object.keys(graph).sort();
     if (nodes.length >= 2) {
         document.getElementById('startNode').value = nodes[0];
@@ -436,9 +654,7 @@ function init() {
     }
 }
 
-// Uruchom inicjalizację po załadowaniu strony
 window.onload = init;
 </script>
 </body>
 </html>
-
